@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:pinterest_clone/data/models/pixabay_image.dart';
+import '../../../../data/models/pixabay_image.dart';
 
 class FeedState extends Equatable {
   final List<PixabayImage> items;

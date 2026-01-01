@@ -1,34 +1,34 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pinterest_clone/data/repositories/feed_repository.dart';
-import 'package:pinterest_clone/features/feed/domain/feed_state.dart';
+import '../../../../data/repositories/feed_repository.dart';
+import 'feed_state.dart';
+
+// Using .family or distinct providers to separate state for different screens
+final feedProvider = StateNotifierProvider.family<FeedNotifier, FeedState, String>((ref, key) {
+  return FeedNotifier(ref.watch(feedRepositoryProvider));
+});
 
 class FeedNotifier extends StateNotifier<FeedState> {
   final FeedRepository _repository;
 
   FeedNotifier(this._repository) : super(const FeedState()) {
-    loadNextPage();
+    loadImages();
   }
 
-  Future<void> loadNextPage() async {
-    // Prevent duplicate requests or loading if no more items
+  Future<void> loadImages() async {
     if (state.isLoading || !state.hasMore) return;
 
     state = state.copyWith(isLoading: true, errorMessage: null);
 
     try {
-      final newItems = await _repository.getFeed(state.page);
+      final newImages = await _repository.getImages(page: state.page);
 
-      if (newItems.isEmpty) {
-        state = state.copyWith(
-          isLoading: false,
-          hasMore: false,
-        );
+      if (newImages.isEmpty) {
+        state = state.copyWith(isLoading: false, hasMore: false);
       } else {
         state = state.copyWith(
-          items: [...state.items, ...newItems],
+          items: [...state.items, ...newImages],
           isLoading: false,
           page: state.page + 1,
-          hasMore: true, // Assuming there might be more if we got some
         );
       }
     } catch (e) {
@@ -41,6 +41,6 @@ class FeedNotifier extends StateNotifier<FeedState> {
 
   Future<void> refresh() async {
     state = const FeedState();
-    await loadNextPage();
+    await loadImages();
   }
 }
