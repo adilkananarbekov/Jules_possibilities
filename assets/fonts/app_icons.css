@@ -1,0 +1,30 @@
+@font-face {
+  font-family: "app_icons";
+  src: url('app_icons.eot?t=1767243854203'); /* IE9*/
+  src: url('app_icons.eot?t=1767243854203#iefix') format('embedded-opentype') /* IE6-IE8 */,
+  url('app_icons.woff2?t=1767243854203') format('woff2'),
+  url('app_icons.woff?t=1767243854203') format('woff'),
+  url('app_icons.ttf?t=1767243854203') format('truetype'),
+  url('app_icons.svg?t=1767243854203') format('svg');
+}
+
+[class^="app_icons-"], [class*=" app_icons-"] {
+  font-family: 'app_icons' !important;
+  font-style:normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+.app_icons-Bell-1::before { content: "\ea01"; }
+.app_icons-Bell::before { content: "\ea02"; }
+.app_icons-Bookmark-1::before { content: "\ea03"; }
+.app_icons-Bookmark::before { content: "\ea04"; }
+.app_icons-Disabled-Bell-1::before { content: "\ea05"; }
+.app_icons-Disabled-Bell::before { content: "\ea06"; }
+.app_icons-Home-1::before { content: "\ea07"; }
+.app_icons-Home::before { content: "\ea08"; }
+.app_icons-Magnifier-1::before { content: "\ea09"; }
+.app_icons-Magnifier::before { content: "\ea0a"; }
+.app_icons-Person-1::before { content: "\ea0b"; }
+.app_icons-Person::before { content: "\ea0c"; }

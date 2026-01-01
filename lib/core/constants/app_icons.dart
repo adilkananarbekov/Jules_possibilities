@@ -1,22 +1,21 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 
-// Since we cannot generate a real font file from SVGs in this environment,
-// we map the requested icons to the closest available Cupertino/Material icons.
 class AppIcons {
-  static const IconData home = CupertinoIcons.home;
-  static const IconData homeFilled = CupertinoIcons.house_fill;
+  AppIcons._();
 
-  static const IconData search = CupertinoIcons.search;
+  static const _kFontFam = 'AppIcons';
+  static const String? _kFontPkg = null;
 
-  static const IconData message = CupertinoIcons.chat_bubble;
-  static const IconData messageFilled = CupertinoIcons.chat_bubble_fill;
-
-  static const IconData profile = CupertinoIcons.person;
-  static const IconData profileFilled = CupertinoIcons.person_fill;
-
-  static const IconData add = CupertinoIcons.add;
-  static const IconData share = CupertinoIcons.share;
-  static const IconData more = CupertinoIcons.ellipsis;
-  static const IconData back = CupertinoIcons.back;
+  static const IconData bell_1 = IconData(0xea01, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData bell = IconData(0xea02, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData bookmark_1 = IconData(0xea03, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData bookmark = IconData(0xea04, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData disabled_bell_1 = IconData(0xea05, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData disabled_bell = IconData(0xea06, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData home_1 = IconData(0xea07, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData home = IconData(0xea08, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData magnifier_1 = IconData(0xea09, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData magnifier = IconData(0xea0a, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData person_1 = IconData(0xea0b, fontFamily: _kFontFam, fontPackage: _kFontPkg);
+  static const IconData person = IconData(0xea0c, fontFamily: _kFontFam, fontPackage: _kFontPkg);
 }
